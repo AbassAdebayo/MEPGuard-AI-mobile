@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEPGuard AI - Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Top Navbar -->
+  <div class="navbar">
+    <img src="images/logo.png" alt="MEPGuard Logo">
+    <h2>MEPGuard AI</h2>
+  </div>
+
+  <!-- Home Tab -->
+  <div id="home" class="tab-content active">
+    <div class="dashboard">
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>System Health</h3>
+        <p>98% operational</p>
+      </div>
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Energy Usage</h3>
+        <p>35 kWh today</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerts Tab -->
+  <div id="alerts" class="tab-content">
+    <div class="dashboard">
+      <div class="card critical blink">
+        <div class="icon">⚠️</div>
+        <h3>Critical Alert</h3>
+        <p>Overheating detected in Zone 2!</p>
+      </div>
+      <div class="card">
+        <div class="icon">ℹ️</div>
+        <h3>Info</h3>
+        <p>System check scheduled</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reports Tab -->
+  <div id="reports" class="tab-content">
+    <div class="chart-container">
+      <canvas id="demoChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Profile Tab -->
+  <div id="profile" class="tab-content">
+    <div class="dashboard">
+      <div class="card">
+        <div class="icon">👤</div>
+        <h3>User Profile</h3>
+        <p>Name: Abass</p>
+        <p>Email: greatmoh007@gmail.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav"> 
+    <div class="nav-item active" onclick="switchTab('home', this)">🏠<br>Home</div>
+    <div class="nav-item" onclick="switchTab('alerts', this)">⚠️<br>Alerts</div>
+    <div class="nav-item" onclick="switchTab('reports', this)">📊<br>Reports</div>
+    <div class="nav-item" onclick="switchTab('profile', this)">👤<br>Profile</div>
+  </div>
+
+  <script>
+    function switchTab(tabId, element) {
+      // Hide all tab content
+      document.querySelectorAll('.tab-content').forEach(div => {
+        div.classList.remove('active');
+      });
+
+      // Remove active from nav items
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      // Show chosen tab
+      document.getElementById(tabId).classList.add('active');
+      element.classList.add('active');
+    }
+
+    // Demo Chart (Reports Tab)
+    document.addEventListener("DOMContentLoaded", () => {
+      const ctx = document.getElementById("demoChart");
+      if (ctx) {
+        new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+            datasets: [{
+              label: "Usage Trends",
+              data: [12, 25, 40, 28, 60, 75],
+              borderColor: "#1e88e5",
+              backgroundColor: "rgba(30,136,229,0.2)",
+              tension: 0.4,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { display: true }
+            }
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
